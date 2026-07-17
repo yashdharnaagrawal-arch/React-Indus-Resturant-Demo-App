@@ -1,0 +1,237 @@
+/**
+ * Navbar.css — top navigation bar
+ *
+ * BEGINNER GUIDE
+ * ─────────────────────────────────────────────────────────────────────────────
+ * Imported by: src/components/Navbar/Navbar.jsx
+ *
+ * What this file styles:
+ *   • .site-header — sticky bar that stays at top while scrolling
+ *   • .main-navbar / .navbar-container — logo row and Bootstrap navbar shell
+ *   • .brand-logo — restaurant name in the top-left corner
+ *   • .nav-links — Home, Menu, Locations, etc. text links
+ *   • .nav-actions / .order-btn — "Order Pickup" and "Order Delivery" buttons
+ *
+ * Example: class .brand-logo styles the italic restaurant name at top-left.
+ *
+ * Colors/fonts use CSS variables from src/index.css (e.g. var(--og-dark)).
+ * !important overrides Bootstrap default navbar colors where needed.
+ */
+
+/* Sticky header: stays at top when user scrolls */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  width: 100%;
+  background: var(--og-white);
+  box-shadow: 0 1px 0 var(--og-cream);
+}
+
+/* Bootstrap navbar wrapper — white background, taller bar */
+.main-navbar {
+  background-color: var(--og-white) !important;
+  padding: 1.15rem 0;
+  min-height: 5rem;
+  border-bottom: none;
+}
+
+/* Full-width row: logo locked left, menu fills rest */
+.navbar-container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+/* Wrapper keeps brand anchored to the left edge */
+.brand-wrapper {
+  flex: 0 0 auto;
+  order: 1;
+}
+
+/* Restaurant name / logo — top-left corner */
+.main-navbar .navbar-brand.brand-logo {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-style: italic;
+  color: var(--og-dark) !important;
+  letter-spacing: 0;
+  white-space: nowrap;
+  line-height: 1.15;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  padding: 0;
+  text-align: left;
+}
+
+.brand-logo:hover {
+  color: var(--og-red) !important;
+}
+
+.main-navbar .navbar-toggler {
+  border-color: var(--og-dark);
+  order: 3;
+  margin-left: auto;
+}
+
+.main-navbar .navbar-toggler-icon {
+  filter: invert(24%) sepia(12%) saturate(2000%) hue-rotate(346deg)
+    brightness(95%) contrast(90%);
+}
+
+.nav-links .nav-link {
+  color: var(--og-dark) !important;
+  font-weight: 700;
+  font-size: 0.8rem;
+  padding: 0.5rem 0.75rem !important;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  transition: color 0.2s ease;
+}
+
+.nav-links .nav-link:hover,
+.nav-links .nav-link:focus,
+.nav-dropdown .dropdown-toggle {
+  color: var(--og-dark) !important;
+}
+
+.nav-dropdown .dropdown-toggle:hover,
+.nav-dropdown .dropdown-toggle:focus,
+.nav-dropdown .dropdown-toggle.show {
+  color: var(--og-red) !important;
+}
+
+.nav-dropdown .dropdown-menu {
+  border: none;
+  border-radius: 0;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  padding: 0.5rem 0;
+  min-width: 220px;
+}
+
+.nav-dropdown .dropdown-header {
+  color: var(--og-dark);
+  font-weight: 700;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 0.5rem 1rem 0.25rem;
+}
+
+.nav-dropdown .dropdown-item {
+  color: var(--og-text-muted);
+  font-size: 0.875rem;
+  padding: 0.4rem 1rem;
+}
+
+.nav-dropdown .dropdown-item:hover {
+  background-color: var(--og-bone);
+  color: var(--og-dark);
+}
+
+/* Order Pickup / Order Delivery buttons */
+.nav-actions {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  margin-top: 0.5rem;
+}
+
+.order-btn {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 0.5rem 1rem;
+  border-radius: 0;
+  white-space: nowrap;
+}
+
+.order-btn.btn-outline-dark {
+  border-width: 2px;
+}
+
+.order-btn.btn-outline-dark:hover {
+  background-color: var(--og-dark);
+  color: var(--og-white);
+}
+
+.order-btn-primary {
+  background-color: var(--og-cream-btn) !important;
+  border: 2px solid var(--og-cream-btn) !important;
+  color: #000 !important;
+}
+
+.order-btn-primary:hover {
+  background-color: #000 !important;
+  border-color: #000 !important;
+  color: var(--og-cream-btn) !important;
+}
+
+@media (min-width: 992px) {
+  .main-navbar {
+    padding: 1.25rem 0;
+    min-height: 5.5rem;
+  }
+
+  .navbar-container {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+
+  .main-navbar .navbar-brand.brand-logo {
+    font-size: 1.75rem;
+  }
+
+  /* Menu area: links centered, buttons on the right */
+  .navbar-menu {
+    order: 2;
+    flex: 1 1 auto;
+    display: flex !important;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 1rem;
+  }
+
+  .nav-links {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .nav-actions {
+    margin-top: 0;
+    margin-left: 0;
+    flex-shrink: 0;
+  }
+
+  .main-navbar .navbar-toggler {
+    margin-left: 0;
+  }
+}
+
+/* Mobile: stack order buttons full width */
+@media (max-width: 991.98px) {
+  .navbar-menu {
+    order: 4;
+    width: 100%;
+  }
+
+  .nav-links {
+    padding: 0.5rem 0;
+  }
+
+  .nav-actions {
+    flex-direction: column;
+    width: 100%;
+    padding: 0.5rem 0 0.75rem;
+  }
+
+  .order-btn {
+    width: 100%;
+  }
+}

@@ -1,0 +1,234 @@
+/**
+ * Locations.css — restaurant locations finder page
+ *
+ * BEGINNER GUIDE
+ * ─────────────────────────────────────────────────────────────────────────────
+ * Imported by: src/pages/Locations/Locations.jsx
+ *
+ * What this file styles:
+ *   • .locations-hero — title area at top ("Find a Location")
+ *   • .locations-search-card — zip/city search form
+ *   • .locations-results / .locations-card — search results list and each location card
+ *   • .locations-actions — "Order Pickup" and directions links per result
+ *
+ * Example: class .locations-title styles the main heading on Locations page.
+ *
+ * Colors/fonts use CSS variables from src/index.css (e.g. var(--og-red)).
+ */
+
+.locations-page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #fff9f2 0%, var(--og-white) 100%);
+}
+
+.locations-hero {
+  padding: 3rem 1rem 2rem;
+  text-align: center;
+}
+
+.locations-eyebrow {
+  margin: 0 0 0.5rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--og-red);
+}
+
+.locations-title {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  color: var(--og-dark);
+}
+
+.locations-subtitle {
+  margin: 0 auto;
+  max-width: 520px;
+  color: var(--og-text-muted);
+  line-height: 1.55;
+}
+
+.locations-main {
+  padding: 1rem 1rem 4rem;
+}
+
+.locations-search-card {
+  background: var(--og-white);
+  border-radius: 24px;
+  padding: 1.75rem;
+  box-shadow: 0 16px 48px rgba(84, 48, 26, 0.1);
+  border: 2px solid var(--og-cream);
+}
+
+.locations-search-card h2 {
+  margin: 0 0 1rem;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  color: var(--og-dark);
+}
+
+.locations-search-btn {
+  width: 100%;
+  background: var(--og-dark) !important;
+  border: none !important;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.8rem 1rem;
+  border-radius: 999px !important;
+}
+
+.locations-search-btn:hover {
+  background: var(--og-red) !important;
+}
+
+.locations-results {
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 2px solid var(--og-cream);
+}
+
+.locations-results h3 {
+  margin: 0 0 0.85rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--og-text-muted);
+}
+
+.locations-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.locations-card {
+  width: 100%;
+  text-align: left;
+  border: 2px solid var(--og-cream);
+  border-radius: 16px;
+  padding: 0.9rem 1rem;
+  background: #fdfbf8;
+  cursor: var(--cursor-spoon-pointer);
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.locations-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(84, 48, 26, 0.08);
+}
+
+.locations-card.is-selected {
+  border-color: var(--og-dark);
+  background: var(--og-white);
+}
+
+.locations-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.locations-card strong {
+  color: var(--og-dark);
+  font-size: 0.95rem;
+}
+
+.locations-card span {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--og-text-muted);
+  line-height: 1.4;
+}
+
+.locations-nearest-badge {
+  font-size: 0.65rem;
+  letter-spacing: 0.04em;
+}
+
+.locations-actions {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.locations-pickup-btn {
+  background: var(--og-dark) !important;
+  border: none !important;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-radius: 999px !important;
+  padding: 0.75rem 1rem !important;
+  text-align: center;
+  text-decoration: none;
+}
+
+.locations-pickup-btn:hover {
+  background: var(--og-red) !important;
+}
+
+.locations-directions-link {
+  text-align: center;
+  font-weight: 700;
+  color: var(--og-red);
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.locations-directions-link:hover {
+  text-decoration: underline;
+}
+
+.locations-map-wrap {
+  background: var(--og-white);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 16px 48px rgba(84, 48, 26, 0.1);
+  border: 2px solid var(--og-cream);
+}
+
+.locations-map {
+  width: 100%;
+  height: min(68vh, 520px);
+  border: 0;
+  display: block;
+}
+
+.locations-map-note {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  font-size: 0.78rem;
+  color: var(--og-text-muted);
+  background: #fdfbf8;
+  text-align: center;
+}
+
+/* Shared entrance animations */
+.anim-fade-up {
+  animation: locFadeUp 0.7s ease both;
+}
+
+.anim-delay-1 { animation-delay: 0.1s; }
+.anim-delay-2 { animation-delay: 0.2s; }
+.anim-delay-3 { animation-delay: 0.3s; }
+.anim-delay-4 { animation-delay: 0.4s; }
+
+@keyframes locFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

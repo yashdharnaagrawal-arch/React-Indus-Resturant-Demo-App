@@ -1,0 +1,350 @@
+/**
+ * Catering.css — premium catering services page
+ *
+ * BEGINNER GUIDE
+ * ─────────────────────────────────────────────────────────────────────────────
+ * Imported by: src/pages/Catering/Catering.jsx
+ *
+ * What this file styles:
+ *   • .catering-hero — dark gradient banner with headline and CTA buttons
+ *   • .catering-highlights — three feature cards (events, menus, service)
+ *   • .catering-packages / .catering-package-card — Gold/Platinum package tiers
+ *   • .catering-accordion — FAQ expandable sections
+ *   • .catering-cta-strip — bottom "Request a Quote" call-to-action band
+ *
+ * Example: class .catering-hero-title styles the large italic catering headline.
+ *
+ * Colors/fonts use CSS variables from src/index.css (e.g. var(--og-gold)).
+ */
+
+.catering-page {
+  min-height: 100vh;
+  background: var(--og-white);
+}
+
+.catering-hero {
+  position: relative;
+  padding: 5rem 1rem 4rem;
+  background: linear-gradient(135deg, #2a1810 0%, #54301a 45%, #6b3b22 100%);
+  color: var(--og-cream-btn);
+  overflow: hidden;
+}
+
+.catering-hero-glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(212, 168, 83, 0.25), transparent 45%),
+    radial-gradient(circle at 80% 70%, rgba(196, 74, 47, 0.2), transparent 40%);
+  pointer-events: none;
+}
+
+.catering-hero-badge {
+  margin-bottom: 1rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  padding: 0.4rem 0.85rem;
+}
+
+.catering-hero-title {
+  position: relative;
+  margin: 0 0 1rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 6vw, 3.5rem);
+  line-height: 1.1;
+}
+
+.catering-hero-title em {
+  font-style: italic;
+  color: var(--og-gold);
+}
+
+.catering-hero-sub {
+  position: relative;
+  margin: 0 auto 1.75rem;
+  max-width: 560px;
+  font-size: 1.05rem;
+  opacity: 0.92;
+  line-height: 1.55;
+}
+
+.catering-hero-cta {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+}
+
+.catering-btn-primary {
+  background: var(--og-cream-btn) !important;
+  color: var(--og-dark) !important;
+  border: none !important;
+  font-weight: 700 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-radius: 999px !important;
+  padding: 0.8rem 1.5rem !important;
+}
+
+.catering-btn-primary:hover {
+  background: var(--og-gold) !important;
+  color: var(--og-dark) !important;
+}
+
+.catering-btn-outline {
+  border: 2px solid var(--og-cream-btn) !important;
+  color: var(--og-cream-btn) !important;
+  font-weight: 700 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-radius: 999px !important;
+  padding: 0.8rem 1.5rem !important;
+  background: transparent !important;
+}
+
+.catering-btn-outline:hover {
+  background: var(--og-cream-btn) !important;
+  color: var(--og-dark) !important;
+}
+
+.catering-btn-lg {
+  padding: 0.95rem 2rem !important;
+}
+
+.catering-highlights {
+  padding: 4rem 1rem;
+  background: #fff9f2;
+}
+
+.catering-highlight-card {
+  height: 100%;
+  padding: 1.5rem;
+  background: var(--og-white);
+  border-radius: 20px;
+  border: 2px solid var(--og-cream);
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.catering-highlight-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 40px rgba(84, 48, 26, 0.12);
+}
+
+.catering-highlight-icon {
+  display: block;
+  font-size: 2rem;
+  margin-bottom: 0.75rem;
+}
+
+.catering-highlight-card h3 {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--og-dark);
+}
+
+.catering-highlight-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--og-text-muted);
+  line-height: 1.5;
+}
+
+.catering-packages {
+  padding: 4rem 1rem;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.catering-packages.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.catering-section-head {
+  margin-bottom: 2.5rem;
+}
+
+.catering-eyebrow {
+  margin: 0 0 0.5rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--og-red);
+}
+
+.catering-section-head h2 {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 4vw, 2.35rem);
+  color: var(--og-dark);
+}
+
+.catering-section-head p {
+  margin: 0;
+  color: var(--og-text-muted);
+}
+
+.catering-package-card {
+  position: relative;
+  height: 100%;
+  padding: 2rem 1.5rem;
+  border-radius: 24px;
+  background: var(--og-white);
+  border: 2px solid var(--og-cream);
+  text-align: center;
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.catering-packages.is-visible .catering-package-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 20px 50px rgba(84, 48, 26, 0.14);
+}
+
+.catering-package-card--gold {
+  border-color: var(--og-gold);
+  background: linear-gradient(180deg, #fffdf9 0%, #fff6ec 100%);
+}
+
+.catering-package-card--platinum {
+  border-color: var(--og-dark);
+}
+
+.catering-package-badge {
+  position: absolute;
+  top: -0.65rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--og-red) !important;
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.35rem 0.75rem;
+}
+
+.catering-package-card h3 {
+  margin: 0.5rem 0 0.35rem;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--og-dark);
+}
+
+.catering-package-price {
+  margin: 0;
+  font-weight: 900;
+  font-size: 1.1rem;
+  color: var(--og-red);
+}
+
+.catering-package-guests {
+  margin: 0.25rem 0 1rem;
+  font-size: 0.85rem;
+  color: var(--og-text-muted);
+}
+
+.catering-package-card ul {
+  list-style: none;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  text-align: left;
+}
+
+.catering-package-card li {
+  padding: 0.4rem 0;
+  font-size: 0.9rem;
+  color: var(--og-dark);
+  border-bottom: 1px solid var(--og-cream);
+}
+
+.catering-package-card li::before {
+  content: '✓ ';
+  color: var(--og-red);
+  font-weight: 700;
+}
+
+.catering-package-btn {
+  width: 100%;
+  background: var(--og-dark) !important;
+  border: none !important;
+  font-weight: 700 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-radius: 999px !important;
+  padding: 0.75rem 1rem !important;
+  text-decoration: none;
+}
+
+.catering-package-btn--gold {
+  background: var(--og-red) !important;
+}
+
+.catering-package-btn:hover {
+  background: var(--og-red) !important;
+}
+
+.catering-faq {
+  padding: 3rem 1rem 4rem;
+  background: #fdfbf8;
+}
+
+.catering-accordion .accordion-item {
+  border: none;
+  margin-bottom: 0.65rem;
+  border-radius: 14px !important;
+  overflow: hidden;
+  background: var(--og-white);
+  box-shadow: 0 4px 16px rgba(84, 48, 26, 0.06);
+}
+
+.catering-accordion .accordion-button {
+  font-weight: 700;
+  color: var(--og-dark);
+  background: var(--og-white);
+}
+
+.catering-accordion .accordion-button:not(.collapsed) {
+  background: #fff9f2;
+  color: var(--og-red);
+  box-shadow: none;
+}
+
+.catering-cta-strip {
+  padding: 4rem 1rem;
+  background: linear-gradient(135deg, var(--og-dark) 0%, #6b3b22 100%);
+  color: var(--og-cream-btn);
+}
+
+.catering-cta-strip h2 {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+}
+
+.catering-cta-strip p {
+  margin: 0 0 1.5rem;
+  opacity: 0.9;
+}
+
+.anim-cat-in {
+  animation: catFadeIn 0.8s ease both;
+}
+
+.anim-cat-delay-1 { animation-delay: 0.15s; }
+.anim-cat-delay-2 { animation-delay: 0.3s; }
+.anim-cat-delay-3 { animation-delay: 0.45s; }
+
+@keyframes catFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

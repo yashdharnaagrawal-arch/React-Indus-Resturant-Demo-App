@@ -1,0 +1,13 @@
+/**
+ * App.css — styles for App.jsx
+ *
+ * BEGINNER GUIDE
+ * ─────────────────────────────────────────────────────────────────────────────
+ * Imported by: src/App.jsx
+ *
+ * What this file styles:
+ *   • App-level layout helpers only (most styling lives in page/component CSS)
+ *
+ * Note: Colors and fonts use CSS variables from src/index.css
+ *       (e.g. var(--og-dark), var(--font-body)).
+ */

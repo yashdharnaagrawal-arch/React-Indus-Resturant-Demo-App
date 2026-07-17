@@ -1,0 +1,164 @@
+/**
+ * Login.css — Login / sign-in page
+ *
+ * BEGINNER GUIDE
+ * ─────────────────────────────────────────────────────────────────────────────
+ * Imported by: src/pages/Login/Login.jsx
+ *
+ * What this file styles:
+ *   • .login-page — full-page background gradient
+ *   • .login-card — centered white card with form
+ *   • .login-form — email/password fields and submit button
+ *   • .login-demo-box — quick-fill buttons for demo test accounts
+ *
+ * Example: class .login-title styles the "Welcome Back" heading on Login page.
+ *
+ * Colors/fonts use CSS variables from src/index.css (e.g. var(--og-red)).
+ */
+
+.login-page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #fff9f2 0%, var(--og-white) 100%);
+}
+
+.login-container {
+  padding: 3rem 1rem 5rem;
+  max-width: 560px;
+}
+
+.login-card {
+  background: var(--og-white);
+  border-radius: 24px;
+  padding: 2rem 1.75rem;
+  box-shadow: 0 16px 48px rgba(84, 48, 26, 0.1);
+}
+
+.login-eyebrow {
+  margin: 0 0 0.5rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--og-red);
+}
+
+.login-title {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-display);
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: var(--og-dark);
+}
+
+.login-subtitle {
+  margin: 0 0 1.5rem;
+  color: var(--og-text-muted);
+}
+
+.login-form .form-label {
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--og-dark);
+}
+
+.login-form .form-control {
+  border-radius: 12px;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--og-cream);
+}
+
+.login-form .form-control:focus {
+  border-color: var(--og-dark);
+  box-shadow: 0 0 0 3px rgba(84, 48, 26, 0.12);
+}
+
+.login-submit {
+  width: 100%;
+  border: none;
+  background: var(--og-dark);
+  color: var(--og-cream-btn);
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.9rem 1.5rem;
+  border-radius: 999px;
+  transition: background 0.2s ease;
+}
+
+.login-submit:hover:not(:disabled) {
+  background: var(--og-red);
+}
+
+.login-submit:disabled {
+  opacity: 0.7;
+}
+
+.login-demo-box {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 2px dashed var(--og-cream);
+}
+
+.login-demo-box h2 {
+  margin: 0 0 1rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--og-text-muted);
+}
+
+.login-demo-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.login-demo-btn {
+  width: 100%;
+  text-align: left;
+  border: 2px solid var(--og-cream);
+  background: #fdfbf8;
+  border-radius: 16px;
+  padding: 0.85rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.login-demo-btn:hover {
+  border-color: var(--og-cream-btn);
+  background: var(--og-cream-btn);
+}
+
+.login-demo-btn strong {
+  color: var(--og-dark);
+  font-size: 0.95rem;
+}
+
+.login-demo-btn span {
+  font-size: 0.82rem;
+  color: var(--og-text-muted);
+}
+
+.login-back {
+  margin: 1.5rem 0 0;
+  text-align: center;
+}
+
+.login-back a {
+  font-weight: 700;
+  color: var(--og-red);
+  text-decoration: none;
+}
+
+.login-back a:hover {
+  text-decoration: underline;
+}

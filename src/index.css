@@ -1,0 +1,78 @@
+/**
+ * index.css — GLOBAL STYLES (entire website)
+ *
+ * BEGINNER GUIDE
+ * ─────────────────────────────────────────────────────────────────────────────
+ * Imported by: src/main.jsx (loaded once for the whole app)
+ *
+ * What this file styles:
+ *   • :root — theme variables (--og-dark, --og-red, --font-display, etc.)
+ *   • body / #root — page background, spoon cursor, full-height layout
+ *   • Global resets — box-sizing, link colors, image sizing
+ *
+ * Example: var(--og-dark) is the brown used in navbar text and dark buttons.
+ *          Other CSS files reference these variables instead of hard-coding colors.
+ *
+ * This is the single source of truth for brand colors and fonts.
+ */
+
+:root {
+  /* Olive Garden-inspired color palette */
+  --og-bone: #ded8cc;       /* light section backgrounds */
+  --og-cream: #e3e1db;      /* borders, subtle fills */
+  --og-cream-btn: #ffedd8;  /* cream CTA buttons (OG style) */
+  --og-white: #ffffff;
+  --og-red: #9a3325;        /* accent / hover links */
+  --og-green: #cbce65;
+  --og-gold: #a8ad00;
+  --og-dark: #54301a;       /* navbar text, dark buttons */
+  --og-tan: #f1c48a;        /* promo banner background */
+  --og-text: #000000;
+  --og-text-muted: #4a4a4a;
+
+  /* Text selection — pinkish highlight, dark brown text */
+  --selection-bg: #f3c4bc;
+  --selection-text: var(--og-dark);
+
+  /* Fonts loaded in index.html via Google Fonts */
+  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'Lato', system-ui, 'Segoe UI', Roboto, sans-serif;
+
+  /* Custom spoon cursor (PNG only) */
+  --cursor-spoon: url('/cursors/spoon-cursor.png') 22 8, auto;
+  --cursor-spoon-pointer: url('/cursors/spoon-cursor.png') 22 8, auto;
+
+  font-family: var(--font-body);
+  line-height: 1.5;
+  font-weight: 400;
+  color: var(--og-text);
+  background-color: var(--og-white);
+}
+
+/* Include padding/border in element width calculations */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  cursor: var(--cursor-spoon);
+}
+
+/* Highlighted text when user drags to select copy */
+::selection {
+  background-color: var(--selection-bg);
+  color: var(--selection-text);
+}
+
+a {
+  color: inherit;
+}
+
+img,
+video {
+  max-width: 100%;
+}

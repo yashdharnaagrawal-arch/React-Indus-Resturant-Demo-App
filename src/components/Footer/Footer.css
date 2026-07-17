@@ -1,0 +1,117 @@
+/**
+ * Footer.css — site footer at bottom of every page
+ *
+ * BEGINNER GUIDE
+ * ─────────────────────────────────────────────────────────────────────────────
+ * Imported by: src/components/Footer/Footer.jsx
+ *
+ * What this file styles:
+ *   • .site-footer — dark brown footer background and padding
+ *   • .footer-col — link columns (About, Order, Careers, etc.)
+ *   • .footer-brand / .footer-logo — centered restaurant name
+ *   • .footer-legal / .copyright — privacy links and copyright line
+ *
+ * Example: class .footer-col styles each column of footer navigation links.
+ *
+ * Colors/fonts use CSS variables from src/index.css (e.g. var(--og-dark)).
+ */
+
+.site-footer {
+  background-color: var(--og-dark);
+  color: var(--og-cream);
+  padding: 3rem 0 1.5rem;
+  font-size: 0.85rem;
+}
+
+.footer-links-row {
+  margin-bottom: 2rem;
+}
+
+.footer-col h4 {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--og-white);
+  margin-bottom: 0.85rem;
+}
+
+.footer-col ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-col li {
+  margin-bottom: 0.4rem;
+}
+
+.footer-col a {
+  color: var(--og-bone);
+  text-decoration: none;
+  font-size: 0.8rem;
+  transition: color 0.2s;
+}
+
+.footer-col a:hover {
+  color: var(--og-green);
+  text-decoration: underline;
+}
+
+.footer-brand {
+  text-align: center;
+  padding: 1.5rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  margin-bottom: 1.5rem;
+}
+
+.footer-logo {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-style: italic;
+  color: var(--og-white);
+  text-decoration: none;
+}
+
+.footer-logo:hover {
+  color: var(--og-cream-btn);
+}
+
+.footer-legal {
+  text-align: center;
+}
+
+.legal-links {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 1.25rem;
+}
+
+.legal-links a {
+  color: var(--og-bone);
+  text-decoration: none;
+  font-size: 0.75rem;
+}
+
+.legal-links a:hover {
+  color: var(--og-green);
+  text-decoration: underline;
+}
+
+.copyright {
+  color: rgba(222, 216, 204, 0.6);
+  font-size: 0.75rem;
+  margin: 0;
+}
+
+@media (max-width: 575.98px) {
+  .footer-col {
+    margin-bottom: 1.5rem;
+  }
+}

@@ -1,0 +1,91 @@
+/**
+ * HeroVideo.css — full-width video hero banner
+ *
+ * BEGINNER GUIDE
+ * ─────────────────────────────────────────────────────────────────────────────
+ * Imported by: src/components/HeroVideo/HeroVideo.jsx
+ *
+ * What this file styles:
+ *   • .video-banner-section / .video-banner-wrapper — full-height video area
+ *   • .hero-video — background videos with crossfade between parts
+ *   • .video-banner-overlay — dark gradient + centered content over the video
+ *
+ * Example: class .video-banner-wrapper sets the tall hero area on the Home page.
+ *          Headline/button text inside the overlay is styled in Home.css.
+ *
+ * Colors/fonts use CSS variables from src/index.css where referenced.
+ */
+
+.video-banner-section {
+  width: 100%;
+}
+
+/* Full-viewport-height container for background video */
+.video-banner-wrapper {
+  position: relative;
+  width: 100%;
+  height: clamp(420px, 85vh, 820px); /* min 420px, prefer 85% viewport, max 820px */
+  overflow: hidden;
+  background-color: #1a1a1a;
+}
+
+/* Both video elements stack on top of each other */
+.hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* fill area, crop if needed */
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 0.6s ease; /* crossfade between parts */
+}
+
+/* Currently playing video — fully visible */
+.hero-video--active {
+  opacity: 1;
+  z-index: 1;
+}
+
+/* Standby video — hidden until next part */
+.hero-video--inactive {
+  opacity: 0;
+  z-index: 0;
+}
+
+/* Text + buttons sit above the video */
+.video-banner-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem 1.5rem;
+  /* Subtle gradient so white text stays readable over bright video */
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.1) 0%,
+    rgba(0, 0, 0, 0.25) 50%,
+    rgba(0, 0, 0, 0.35) 100%
+  );
+}
+
+@media (max-width: 575.98px) {
+  .video-banner-wrapper {
+    height: clamp(360px, 70vh, 600px);
+  }
+}
+
+/* Accessibility: hide video for users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .hero-video {
+    display: none;
+  }
+
+  .video-banner-wrapper {
+    background: #1a1a1a center / cover no-repeat;
+  }
+}

@@ -1,0 +1,414 @@
+/**
+ * Menu.css — Menu page layout and dish list
+ *
+ * BEGINNER GUIDE
+ * ─────────────────────────────────────────────────────────────────────────────
+ * Imported by: src/pages/Menu/Menu.jsx
+ *
+ * What this file styles:
+ *   • .menu-hero — title area at top of Menu page (eyebrow, headline, subtitle)
+ *   • .menu-filters / .menu-filter-btn — category filter pills (All, Starters, etc.)
+ *   • .menu-category-block — grouped dish sections with headers
+ *   • .menu-dish-row — each dish row (rotating image, name, price, Add button)
+ *   • .menu-layout — two-column desktop layout (list + cart sidebar)
+ *
+ * Example: class .menu-hero-title styles the large "Our Menu" heading.
+ *
+ * Colors/fonts use CSS variables from src/index.css (e.g. var(--og-dark)).
+ * Cart panel styles live in MenuCart.css (imported by MenuCart.jsx).
+ */
+
+.menu-page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #fff9f2 0%, var(--og-white) 35%, #f7f3ec 100%);
+}
+
+/* ── Hero ── */
+.menu-hero {
+  position: relative;
+  padding: 3.5rem 1.5rem 2.5rem;
+  text-align: center;
+  overflow: hidden;
+}
+
+.menu-hero-glow {
+  position: absolute;
+  inset: -20% -10% auto;
+  height: 360px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(241, 196, 138, 0.45) 0%,
+    rgba(255, 237, 216, 0.15) 45%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.menu-hero-content {
+  position: relative;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.menu-hero-eyebrow {
+  margin: 0 0 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--og-red);
+}
+
+.menu-hero-title {
+  margin: 0 0 0.85rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 6vw, 3.75rem);
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--og-dark);
+}
+
+.menu-hero-title em {
+  font-style: italic;
+  color: var(--og-red);
+}
+
+.menu-hero-subtitle {
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--og-text-muted);
+}
+
+.menu-hero-order-mode {
+  margin: 0.85rem 0 0;
+  font-size: 0.88rem;
+  color: var(--og-dark);
+}
+
+.menu-hero-order-mode strong {
+  color: var(--og-red);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* ── Filters ── */
+.menu-main {
+  padding: 0 1rem 5rem;
+}
+
+.menu-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  max-width: 900px;
+  margin: 0 auto 2rem;
+}
+
+.menu-filter-btn {
+  border: 2px solid transparent;
+  background: var(--og-white);
+  color: var(--og-dark);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.65rem 1.25rem;
+  border-radius: 999px;
+  box-shadow: 0 4px 14px rgba(84, 48, 26, 0.08);
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.menu-filter-btn:hover {
+  transform: translateY(-2px);
+  background: var(--og-cream-btn);
+}
+
+.menu-filter-btn.is-active {
+  background: var(--og-dark);
+  color: var(--og-cream-btn);
+  border-color: var(--og-dark);
+}
+
+/* ── Layout ── */
+.menu-layout {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.menu-list-section {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+/* ── Category sections ── */
+.menu-category-block {
+  background: var(--og-white);
+  border-radius: 24px;
+  padding: 1.5rem 1.25rem 1.25rem;
+  box-shadow: 0 10px 36px rgba(84, 48, 26, 0.07);
+}
+
+.menu-category-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 2px solid var(--og-cream);
+}
+
+.menu-category-header h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 700;
+  color: var(--og-dark);
+}
+
+.menu-category-count {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--og-text-muted);
+  white-space: nowrap;
+}
+
+.menu-dish-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+/* ── Dish row: image left, details right ── */
+.menu-dish-row {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  width: 100%;
+  text-align: left;
+  border: 2px solid transparent;
+  background: #fdfbf8;
+  border-radius: 20px;
+  padding: 1rem 1.15rem;
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+  animation: dish-row-in 0.5s ease both;
+  animation-delay: var(--dish-delay);
+}
+
+@keyframes dish-row-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.menu-dish-row:hover {
+  border-color: var(--og-cream-btn);
+  background: var(--og-white);
+  transform: translateX(4px);
+  box-shadow: 0 8px 28px rgba(84, 48, 26, 0.1);
+}
+
+.menu-dish-row:active {
+  transform: translateX(2px) scale(0.995);
+}
+
+/* Rotating circular image (left) */
+.menu-dish-img-wrap {
+  position: relative;
+  flex-shrink: 0;
+  width: 110px;
+  height: 110px;
+}
+
+.menu-dish-img-ring {
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  border: 2px dashed rgba(154, 51, 37, 0.35);
+  animation: dish-ring-spin 16s linear infinite;
+  pointer-events: none;
+}
+
+.menu-dish-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center;
+  border: 3px solid var(--og-cream-btn);
+  box-shadow: 0 8px 22px rgba(84, 48, 26, 0.15);
+  background: var(--og-cream);
+}
+
+.menu-dish-row:hover .menu-dish-img-ring {
+  animation-duration: 6s;
+  border-color: var(--og-red);
+}
+
+.menu-dish-row:hover .menu-dish-img {
+  box-shadow: 0 10px 28px rgba(154, 51, 37, 0.22);
+}
+
+@keyframes dish-ring-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+/* Details (right) */
+.menu-dish-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.menu-dish-details-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.35rem;
+}
+
+.menu-dish-details h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--og-dark);
+  line-height: 1.2;
+}
+
+.menu-dish-badge {
+  flex-shrink: 0;
+  background: var(--og-red);
+  color: var(--og-white);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.55rem;
+  border-radius: 999px;
+}
+
+.menu-dish-details p {
+  margin: 0 0 0.75rem;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--og-text-muted);
+}
+
+.menu-dish-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.menu-dish-price {
+  font-size: 1.2rem;
+  font-weight: 900;
+  color: var(--og-dark);
+}
+
+.menu-dish-add {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--og-red);
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  background: var(--og-cream-btn);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.menu-dish-row:hover .menu-dish-add {
+  background: var(--og-dark);
+  color: var(--og-cream-btn);
+}
+
+/* ── Desktop: cart column ── */
+@media (min-width: 1200px) {
+  .menu-layout {
+    display: grid;
+    grid-template-columns: 1fr 360px;
+    gap: 2rem;
+    align-items: start;
+    padding: 0 1.5rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .menu-hero {
+    padding-top: 2.25rem;
+  }
+
+  .menu-filters {
+    justify-content: flex-start;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: 0.5rem;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .menu-filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .menu-filter-btn {
+    flex-shrink: 0;
+  }
+
+  .menu-category-block {
+    padding: 1.15rem 0.85rem 0.85rem;
+  }
+
+  .menu-dish-row {
+    gap: 1rem;
+    padding: 0.85rem;
+  }
+
+  .menu-dish-img-wrap {
+    width: 90px;
+    height: 90px;
+  }
+
+  .menu-dish-details h3 {
+    font-size: 1.05rem;
+  }
+
+  .menu-dish-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .menu-dish-details-top {
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+}
